@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff5f7" />
+  <title>Happy Birthday, Jiya ♡ Dec 5</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating Petals & Hearts Canvas -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Mobile App Shell -->
+  <div class="mobile-shell">
+    <!-- Opening Envelope Gate -->
+    <section id="envelope-gate" class="envelope-gate" aria-label="Birthday Surprise Envelope">
+      <div class="gate-glow"></div>
+      <div class="gate-badge">✨ December 5th ✨</div>
+      <h1 class="gate-title">For My Soulmate, <span>Jiya</span></h1>
+      <p class="gate-subtitle">A little universe of our favorite moments, made just for you.</p>
+
+      <button id="open-envelope-btn" class="envelope-wrapper" type="button" aria-label="Tap to open your birthday surprise">
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-letter-preview">
+            <span>Happy Birthday</span>
+            <small>My Cutest Girl ♡</small>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="wax-seal" aria-hidden="true">♡</div>
+        </div>
+        <span class="tap-hint">Tap the seal to open</span>
+      </button>
+    </section>
+
+    <!-- Main Birthday Experience -->
+    <main id="main-content" class="main-content hidden" aria-hidden="true">
+      <!-- Top Sticky Mini Bar -->
+      <header class="top-bar">
+        <span class="top-bar-brand">Jiya ♡ Dec 5</span>
+        <button id="kiss-btn" class="kiss-pill" type="button" aria-label="Send a kiss">
+          <span class="kiss-emoji">😘</span>
+          <span id="kiss-count">0</span>
+        </button>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-date-pill">Born on December 5th</div>
+        <h2 class="hero-title">
+          Happy Birthday,<br />
+          <em>My Sweetest Soulmate</em>
+        </h2>
+        <p class="hero-lead">
+          Every laugh, every silly selfie, every little video with you is my favorite place to be.
+        </p>
+
+        <!-- Featured Hero Photo Frame -->
+        <div class="hero-photo-card">
+          <div class="hero-photo-frame">
+            <img id="hero-featured-img" src="assets/WhatsApp%20Image%202026-12-03%20at%206.16.47%20PM.jpeg" alt="Us together" />
+            <div class="hero-photo-badge">My Forever ♡</div>
+          </div>
+          <p class="hero-photo-caption">My favorite person in the whole world</p>
+        </div>
+
+        <!-- Live Countdown / Birthday Status -->
+        <div class="countdown-card" id="countdown-card">
+          <div class="countdown-label" id="countdown-label">Counting down to your special day</div>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="time-box">
+              <span id="cd-days">00</span>
+              <small>Days</small>
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-box">
+              <span id="cd-hours">00</span>
+              <small>Hours</small>
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-box">
+              <span id="cd-mins">00</span>
+              <small>Mins</small>
+            </div>
+            <div class="time-sep">:</div>
+            <div class="time-box">
+              <span id="cd-secs">00</span>
+              <small>Secs</small>
+            </div>
+          </div>
+          <div class="birthday-today-banner hidden" id="birthday-today-banner">
+            🎂 Today is all about YOU, Jiya! Happy Birthday! 💖
+          </div>
+        </div>
+      </section>
+
+      <!-- Cute Jar of Love Notes -->
+      <section class="love-jar-section">
+        <div class="section-header">
+          <span class="section-tag">Little Reminders</span>
+          <h3>Why I Adore You</h3>
+        </div>
+
+        <div class="love-note-card">
+          <div class="love-note-quote-mark">“</div>
+          <p id="love-note-text" class="love-note-text">
+            Your smile has a way of turning my whole day into sunshine.
+          </p>
+          <button id="next-note-btn" class="soft-btn" type="button">
+            <span>Pull another note</span>
+            <span aria-hidden="true">💌</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Video Moments (Swipeable Reels) -->
+      <section class="videos-section">
+        <div class="section-header">
+          <span class="section-tag">In Motion</span>
+          <h3>Our Cute Videos</h3>
+          <p class="section-sub">Swipe through &amp; tap any video to play with sound</p>
+        </div>
+
+        <div id="video-carousel" class="video-carousel" role="region" aria-label="Video memories">
+          <!-- Populated by script.js -->
+        </div>
+      </section>
+
+      <!-- Polaroid Photo Gallery -->
+      <section class="gallery-section">
+        <div class="section-header">
+          <span class="section-tag">Captured Forever</span>
+          <h3>Our Polaroid Wall</h3>
+          <p class="section-sub">Tap any photo to view it up close</p>
+        </div>
+
+        <div id="polaroid-grid" class="polaroid-grid">
+          <!-- Populated by script.js -->
+        </div>
+      </section>
+
+      <!-- Handwritten Love Letter -->
+      <section class="letter-section">
+        <div class="letter-paper">
+          <div class="letter-seal">♡</div>
+          <p class="letter-salutation">Dearest Jiya,</p>
+          <p class="letter-body">
+            On December 5th, the world got a whole lot brighter because you were born—and somehow, I got lucky enough to call you mine.
+          </p>
+          <p class="letter-body">
+            Thank you for being my safe place, my favorite adventure, my cutest distraction, and my true soulmate. Looking through these pictures and videos reminds me how effortless happiness feels whenever I'm with you.
+          </p>
+          <p class="letter-body">
+            I hope this birthday brings you as much warmth, laughter, and magic as you bring into my life every single day. I love you endlessly.
+          </p>
+          <p class="letter-sign">Forever yours ♡</p>
+        </div>
+      </section>
+
+      <!-- Interactive Birthday Cake Wish -->
+      <section class="cake-section">
+        <div class="section-header">
+          <span class="section-tag">Make a Wish</span>
+          <h3>Blow Out Your Candles</h3>
+        </div>
+
+        <div class="cake-card">
+          <div class="cake-svg-wrap" id="cake-trigger" role="button" tabindex="0" aria-label="Tap to blow out the birthday candles">
+            <svg class="cake-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- Plate -->
+              <ellipse cx="110" cy="176" rx="88" ry="12" fill="#f7d6dc" />
+              <!-- Bottom Tier -->
+              <rect x="42" y="122" width="136" height="50" rx="14" fill="#ffb3c1" />
+              <path d="M42 134 Q59 148 76 134 T110 134 T144 134 T178 134 L178 122 Q178 118 170 118 L50 118 Q42 118 42 122 Z" fill="#fff5f7" />
+              <!-- Top Tier -->
+              <rect x="64" y="80" width="92" height="44" rx="12" fill="#ff8fa3" />
+              <path d="M64 92 Q79 104 94 92 T124 92 T156 92 L156 80 Q156 76 148 76 L72 76 Q64 76 64 80 Z" fill="#fff5f7" />
+              <!-- Cute Sprinkles -->
+              <circle cx="82" cy="108" r="2.5" fill="#ffd166" />
+              <circle cx="110" cy="112" r="2.5" fill="#fff" />
+              <circle cx="136" cy="106" r="2.5" fill="#ffd166" />
+              <circle cx="65" cy="154" r="3" fill="#fff" />
+              <circle cx="110" cy="158" r="3" fill="#ffd166" />
+              <circle cx="152" cy="152" r="3" fill="#fff" />
+              <!-- Candles -->
+              <rect x="85" y="48" width="8" height="30" rx="4" fill="#ffe5ec" stroke="#e86f82" stroke-width="1.5" />
+              <rect x="106" y="42" width="8" height="36" rx="4" fill="#ffe5ec" stroke="#e86f82" stroke-width="1.5" />
+              <rect x="127" y="48" width="8" height="30" rx="4" fill="#ffe5ec" stroke="#e86f82" stroke-width="1.5" />
+              <!-- Flames -->
+              <g class="flames" id="cake-flames">
+                <path class="flame" d="M89 28 C84 36 84 44 89 46 C94 44 94 36 89 28 Z" fill="#ffb703" />
+                <path class="flame" d="M110 22 C105 30 105 38 110 40 C115 38 115 30 110 22 Z" fill="#ffb703" />
+                <path class="flame" d="M131 28 C126 36 126 44 131 46 C136 44 136 36 131 28 Z" fill="#ffb703" />
+              </g>
+            </svg>
+          </div>
+          <p id="cake-status" class="cake-status">Tap the cake to blow out the candles &amp; make a wish ✨</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Made with all my love for Jiya • December 5th ♡</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">✕</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Memory" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <div class="lightbox-nav">
+      <button id="lightbox-prev" class="lightbox-arrow" type="button" aria-label="Previous photo">‹</button>
+      <span id="lightbox-counter" class="lightbox-counter">1 / 20</span>
+      <button id="lightbox-next" class="lightbox-arrow" type="button" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
